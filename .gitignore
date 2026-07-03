@@ -1,0 +1,16 @@
+# Runtime logs
+*.log
+
+# Local environment files
+.env
+.env.*
+
+# OS/editor noise
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak

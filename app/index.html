@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MS Course Finder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">MS</div>
+          <div>
+            <h1>Course Finder</h1>
+            <p>Agent research dashboard</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Countries</h2>
+            <button id="resetCountries" class="icon-button" title="Reset countries">↺</button>
+          </div>
+          <div id="countryList" class="chip-list"></div>
+          <form id="countryForm" class="inline-form">
+            <input id="countryInput" type="text" placeholder="Add country" autocomplete="off" />
+            <button type="submit" title="Add country">+</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Specializations</h2>
+          <div id="specializationList" class="check-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Exchange Rate</h2>
+          <div class="rate-grid">
+            <button class="rate-button" data-base="EUR">EUR → INR</button>
+            <button class="rate-button" data-base="SGD">SGD → INR</button>
+            <button class="rate-button" data-base="USD">USD → INR</button>
+          </div>
+          <p id="rateStatus" class="muted">Live conversion agent ready.</p>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Germany • Netherlands • Singapore • extensible</p>
+            <h2>Find Master's courses in CS, AI, Data Science, Cybersecurity, and IT</h2>
+          </div>
+          <div class="actions">
+            <label class="field compact">
+              <span>Per country</span>
+              <input id="limitInput" type="number" min="1" max="20" value="20" />
+            </label>
+            <button id="runResearch" class="primary-button">Run research</button>
+          </div>
+        </header>
+
+        <section class="status-row">
+          <div class="metric">
+            <span>Agent mode</span>
+            <strong id="agentMode">Checking</strong>
+          </div>
+          <div class="metric">
+            <span>Countries</span>
+            <strong id="countryCount">3</strong>
+          </div>
+          <div class="metric">
+            <span>Results</span>
+            <strong id="resultCount">0</strong>
+          </div>
+          <div class="metric">
+            <span>Generated</span>
+            <strong id="generatedAt">Not run</strong>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span>⌕</span>
+              <input id="searchInput" type="search" placeholder="Filter university, city, course, topic..." />
+            </div>
+            <select id="countryFilter">
+              <option value="">All countries</option>
+            </select>
+            <select id="languageFilter">
+              <option value="">Any language</option>
+              <option value="English">English</option>
+              <option value="German">German</option>
+              <option value="Dutch">Dutch</option>
+            </select>
+            <button id="exportCsv" class="secondary-button">Export CSV</button>
+          </div>
+
+          <div id="summary" class="summary">
+            Configure your countries and run the research agent. Results refresh from live sources each time.
+          </div>
+
+          <div id="agentTrace" class="trace"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>University / Course</th>
+                  <th>Country / City</th>
+                  <th>Teaching</th>
+                  <th>Topics</th>
+                  <th>Costs in INR</th>
+                  <th>Sources</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody">
+                <tr>
+                  <td colspan="8" class="empty">No research run yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
